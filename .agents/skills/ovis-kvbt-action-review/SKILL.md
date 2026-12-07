@@ -51,3 +51,8 @@ Structure strictly into two bullet points:
 1. **NO CONTRACTORS:** Under no circumstances mention the words *"kontraktor"*, *"contractor"*, or *"team kontrak"*. Always refer to internal units as *"pasukan operasi di tapak"* or *"pasukan pembaikan"*.
 2. **NO FILLER TEXT:** When populating the text boxes in **KVBT Action & Review Form** (B.1 and B.2), insert ONLY the clean report text without conversational greetings, markdown headers, or meta-comments.
 3. **CONSISTENCY:** Ensure component sizes (e.g., ABC 3x16mm², XLPE 25mm², XLPE 185mm², MFP 400A/800A) and user counts match the exact details in the *KVBT Summary Form*.
+
+## Step 4: KVBT Rumusan Form (Section 4)
+Once `4: Compensation Calculation` unlocks, also open **`KVBT Rumusan Form`** (below `KVBH`) and click **Submit**:
+- **`Based on the Technical Report, the Overvoltage Incident Occurred Due to *`:** Enter a concise, shorter technical root-cause summary matching **Field B.1** (plain text, no markdown, no contractor mentions).
+- **`Main Cause *`, `Reason/Consequence *`, and `Installation Component Category *`:** Select the best-matching technical options from the `KVBT Summary Form` details (when details are incomplete or non-liable tripping/shutdown, use `Lain-lain punca utama`, `Lain-lain sebab/akibat`, and `Lain-lain komponen`).
