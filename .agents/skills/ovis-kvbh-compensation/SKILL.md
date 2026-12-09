@@ -34,16 +34,13 @@ Nilai setiap item rosak mengikut 4 tahap keutamaan berikut (tahap lebih awal men
 - Apabila `Supporting Document Type` ialah **`Repair Receipt`** (resit/invois pembaikan telah dibayar dan sepadan dengan perkakas yang dituntut): ikut jumlah pada resit pembaikan sahih tersebut.
 - **Audit Penapisan Resit:** Tolak skrin *checkout* belum dibayar (cth: skrin `"Place Order"` Shopee), tolak caj pemeriksaan pendawaian dalaman premis yang tiada kaitan perkakas, dan elakkan tuntutan berganda (*double-counting*) komponen sama merentasi beberapa item.
 
-### Tahap 3: Tiada Resit Pembaikan / Tuntutan Gantian Baharu 1-ke-1
-Apabila `Supporting Document Type` ialah **`Market Price Quotation by TNB`**, **`Repair Quotation`**, atau **`New Purchase Receipt`** (pelanggan menuntut penggantian unit baharu 1-ke-1):
-1. **Semak Jangka Hayat Ekonomi Aset (Piawaian Jabatan Audit Negara — JAN):**
-   - **ICT, Audio-Visual, TV, Pencetak, Vakum, Penapis Air & Perkakas Kecil Dapur:** **3 – 5 tahun** (maksimum 7–8 tahun bagi TV besar).
-   - **Perkakas Mekanikal & Elektrikal Utama (Penyaman Udara, Peti Sejuk, Pam Air):** **5 – 8 tahun** (maksimum 10 tahun).
-   - **Melepasi Had Hayat → Nilai Buku `RM 0.00`:** Tolak penggantian unit baharu 1-ke-1; cadangkan pampasan ihsan berasaskan **kos alat ganti/baik pulih komponen kuasa** (PSU/PCB/ELCB/Adapter).
-   - **Masih Baharu (`< 3–5 tahun`):** Tetap tidak layak gantian penuh 1-ke-1 tanpa laporan diagnostik **OEM/AASP** (*beyond economical repair*); nilaikan berdasarkan **kos baik pulih komponen kuasa** terlebih dahulu, atau **nilai susut nilai semasa (~40%–50% bagi usia ~2–3 tahun)** hanya jika alat ganti tiada di pasaran.
-2. **Peranan Harga Unit Baharu Spesifikasi Hampir Setara Termurah (*Ceiling Reference*):**
-   - Cari **unit baharu spesifikasi hampir setara paling murah** di Malaysia (Shopee, Lazada, Senheng, Harvey Norman — sepadan kapasiti, jenis, teknologi inverter) sebagai **rujukan siling (*ceiling reference*)** atau asas pengiraan susut nilai/perkakas kos rendah habis guna (cth: tiub LED T8, mentol, loceng pintu, penyesuai kuasa luaran).
-3. **Bukti Plat Nama (*Nameplate*):** Jika tiada plat nama/nombor siri untuk tuntutan penggantian unit, catatkan ketiadaan pengesahan usia dan tanda `[PERLU SEMAKAN JURUTERA / PLAT NAMA]` dalam ringkasan chat.
+### Tahap 3: Tiada Resit Pembaikan — Unit Baharu Spesifikasi Hampir Setara Termurah (Keutamaan Pertama Selepas `Repair Receipt`)
+Apabila `Supporting Document Type` ialah **`Market Price Quotation by TNB`**, **`Repair Quotation`**, atau **`New Purchase Receipt`** (tiada `Repair Receipt` sahih):
+1. **Keutamaan Pertama (`Unit Price *`):** Gunakan `search_web` untuk mencari **unit baharu dengan spesifikasi hampir setara paling murah (*cheapest almost-similar-spec new unit*)** di pasaran Malaysia (**Shopee, Lazada, Senheng, Harvey Norman** — sepadan kapasiti, jenis, dan teknologi inverter) sebagai nilai cadangan utama `Unit Price *` KVBH (menggantikan tuntutan/sebut harga melampau pelanggan).
+2. **Semakan Audit JAN & Komponen Kuasa (Rujukan Pengesahan & Pelarasan):**
+   - Sahkan usia aset mengikut **Piawaian Jabatan Audit Negara (JAN)**: **3 – 5 tahun** (ICT, AV, TV [maks. 7–8 tahun], pencetak, vakum, penapis air, perkakas kecil dapur) dan **5 – 8 tahun** (penyaman udara, peti sejuk, pam air [maks. 10 tahun]). Rekodkan status tamat nilai buku (`RM 0.00`) jika melepasi had hayat.
+   - Semak juga **harga alat ganti komponen kuasa** (PSU/PCB/Inverter Board/ELCB/Adapter) dan **unit terpakai** (Carousell/Mudah.my jika *discontinued*) sebagai rujukan audit dalam jadual analisis dan `Remarks` sekiranya jurutera/pelulus memilih pelarasan ihsan berasaskan komponen atau susut nilai.
+3. **Bukti Plat Nama (*Nameplate*):** Jika tiada plat nama/nombor siri bagi tuntutan penggantian unit, catatkan ketiadaan pengesahan usia dan tanda `[PERLU SEMAKAN JURUTERA / PLAT NAMA]` dalam ringkasan chat.
 
 ---
 
@@ -60,14 +57,14 @@ Apabila `Supporting Document Type` ialah **`Market Price Quotation by TNB`**, **
 ## Format Output Standard (4 Bahagian)
 
 1. **Ringkasan Spesifikasi & Era Produk:** Jenama, model, no. siri, spesifikasi elektrik, tahun keluaran, usia anggaran, status pengeluaran.
-2. **Rujukan Pasaran Malaysia (`search_web`):** Harga alat ganti komponen kuasa (utama), harga unit terpakai (jika *discontinued*), dan harga unit baharu setaraf termurah (rujukan siling sahaja).
+2. **Rujukan Pasaran Malaysia (`search_web`):** Harga **unit baharu spesifikasi hampir setara termurah** (Shopee/Lazada/Senheng/Harvey Norman — keutamaan pertama selepas `Repair Receipt`), harga alat ganti komponen kuasa (rujukan audit), dan harga unit terpakai (jika *discontinued*).
 3. **Jadual Analisis Nilai & Cadangan Pampasan:**
 
 | Perkara | Anggaran Nilai (RM) | Justifikasi / Asas Penilaian OVIS |
 | :--- | :--- | :--- |
-| **Harga Unit Baharu Setaraf (Siling)** | RM X,XXX.XX | Rujukan siling sahaja (tidak layak gantian 1-ke-1) |
-| **Nilai Buku (Audit Negara)** | **RM 0.00** / baki susut nilai | Usia aset berbanding had hayat JAN |
-| **Kos Komponen Kuasa / Resit Baiki** | RM XXX.XX | Komponen spesifik (PSU/PCB/Adapter/ELCB) atau `Repair Receipt` |
-| **Cadangan KVBH (Draf)** | **RM XXX.XX** | Nilai per-unit × kuantiti (atau `RM 0.00` jika ditolak) |
+| **Resit Pembaikan (`Repair Receipt`)** | RM XXX.XX / T/B | Keutamaan utama jika resit pembaikan sahih wujud |
+| **Unit Baharu Setaraf Termurah** | RM X,XXX.XX | Keutamaan pertama selepas `Repair Receipt` (Shopee/Lazada/Senheng/Harvey Norman) |
+| **Nilai Buku (Audit Negara) & Komponen Kuasa** | RM 0.00 / RM XXX.XX | Rujukan audit usia aset JAN & anggaran alat ganti PSU/PCB/Adapter |
+| **Cadangan KVBH (Draf)** | **RM XXX.XX** | Nilai per-unit × kuantiti (atau `RM 0.00` jika ditolak oleh Tahap 0/1) |
 
 4. **Panduan Pengisian `Edit KVBH Form`:** `Unit Price *` (per unit), `Subtotal Price`, `Reference Link *`, dan `Remarks` padat (1–2 ayat Bahasa Melayu merumuskan tahun keluaran, asas JAN/Over-Voltage Isolation, dan rujukan resit/pasaran).
