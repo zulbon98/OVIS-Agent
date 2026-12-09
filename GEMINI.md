@@ -10,7 +10,7 @@ When the user provides an OVIS **SR Number** (e.g. `1000000001`):
    - Wait up to 10 seconds for OVIS to unlock `4: Compensation Calculation (KVBH)`. If Section 4 stays `DISABLE`, log the exact blocking form (`2: Appointment`, `KVBB Form`, etc.) and stop without guessing.
 4. Execute `ovis-kvbh-compensation` (`.agents/skills/ovis-kvbh-compensation/SKILL.md`):
    - Apply the Section 3 `liability_status` handoff first (`NON_LIABLE` → `RM 0.00` draft + non-liability remarks).
-   - For `LIABLE` claims, inspect damaged items, nameplates, and supporting documents following the strict **Rule Precedence Tree** (`Repair Receipt` > `Over-Voltage Isolation & JAN Lifespan` > `Component Repair / Depreciated Value` > `Cheapest Equivalent-Spec Ceiling`).
+   - For `LIABLE` claims, inspect damaged items, nameplates, and supporting documents following the strict **Rule Precedence Tree** (`Liability Gate` > `Over-Voltage Isolation` > `Repair Receipt` > `Cheapest Equivalent-Spec New Unit` > `Component Repair / JAN Audit Reference`).
    - Use `search_web` for Malaysian market verification (Shopee, Lazada, Senheng, Harvey Norman) and compute per-unit `Unit Price *` (`Total ÷ Quantity`) so OVIS auto-multiplication produces the exact intended `Subtotal Price`.
    - Populate `Edit KVBH Form` (`Unit Price *`, `Reference Link *`, `Remarks`) and click **Save as draft** ONLY (`Is the KVBH ready for approval request?` must remain unchecked/`false`).
    - Populate and **Submit** `KVBT Rumusan Form` (under `4: Compensation Calculation` below `KVBH`):
