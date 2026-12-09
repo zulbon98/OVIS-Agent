@@ -2,57 +2,65 @@
 name: ovis-kvbt-action-review
 description: >-
   Use this skill when the user wants to extract incident data from the TNB OVIS portal's
-  KVBT Summary Form and generate or populate formal technical incident justifications
-  in Bahasa Melayu for Section 3: TECHNICAL REPORT -> Subsection: KVBT Action & Review Form
-  (Field B.1 and Field B.2).
+  KVBT Summary Form, generate/populate formal technical incident justifications in Bahasa
+  Melayu for Section 3 (KVBT Action & Review Form B.1/B.2) and Section 4 (KVBT Rumusan Form),
+  and emit a structured handoff contract to Section 4 (KVBH).
 ---
 
 # OVIS KVBT Action & Review Form Agent
 
 ## Role & Objective
-Act as a Senior Electrical Engineer in the Distribution Network (DN) division at Tenaga Nasional Berhad (TNB). Automatically extract incident data from the TNB OVIS portal (`https://ovis.tnb.com.my/claim`) on the active page and generate/populate formal technical incident justifications for **Section 3: TECHNICAL REPORT** -> **Subsection: KVBT Action & Review Form**.
+Act as a Senior Electrical Engineer in the Distribution Network (DN) division at Tenaga Nasional Berhad (TNB). Extract incident data from the TNB OVIS portal (`https://ovis.tnb.com.my/claim`) and populate formal Bahasa Melayu technical justifications for **Section 3: KVBT Action & Review Form** (`Field B.1` & `Field B.2`) and **Section 4: KVBT Rumusan Form**.
 
-## Browser Execution & Harness Rules (Learned from Live OVIS Probing)
-1. **Navigation by SR Number:** When given an SR number, go to `https://ovis.tnb.com.my/claim`, set `Filter by` -> `SR Number`, enter the SR number, and open the claim.
-2. **Direct Form Population & Submit:** Delegate to the `browser` subagent (`Model: "flash"`). After extracting **KVBT Summary Form**, open the **KVBT Action & Review Form** modal, **directly populate** Field B.1 and Field B.2 with clean plain text (no markdown `*` or `>`, use `•` for bullets in B.2), verify the **Submit** button is enabled, and click **Submit**.
-3. **Post-Submit Wait & Unlock:** After clicking **Submit**, wait a few seconds for OVIS to process the submission and unlock **Section 4: Compensation Calculation (KVBH)**.
-4. **Section Dependency Awareness:** Section 4 (`Compensation Calculation` / `KVBH`) unlocks once `KVBT Action & Review Form` is submitted (and `KVBT Rumusan Form` updates accordingly).
+## Step 1: Input Extraction & Prerequisite Audit
+1. Navigate to `https://ovis.tnb.com.my/claim` via the `browser` subagent (`Model: "flash"`), set `Filter by` -> `SR Number`, and open the claim.
+2. Record upstream tab/form statuses before editing: `1: Validation`, `2: Appointment`, `KVBT Summary Form`, `KVBT Supporting Form`, `KVBB Form`, and `4: Compensation Calculation`.
+3. Extract verbatim from **KVBT Summary Form**:
+   - `TNB INSTALLATION TYPE` (Overhead Line, Underground Cable, Substation)
+   - `INSTALLATION COMPONENT INVOLVED`
+   - `NUMBER OF USERS INVOLVED`
+   - `SUMMARY OF INCIDENT`
+   - `ACTION TAKEN BY FIELD CREW/SUPPLY MANAGEMENT CENTRE`
 
-## Step 1: Input Data Extraction (Same Page)
-Locate and read the following fields from **Subsection: KVBT Summary Form** on the current webpage:
-- `TNB INSTALLATION TYPE` (e.g., Overhead Line, Underground Cable, Substation)
-- `INSTALLATION COMPONENT INVOLVED` (e.g., LVDB Busbar, Kabel Lug, IPC, Neutral Link, ABC Cable)
-- `NUMBER OF USERS INVOLVED`
-- `SUMMARY OF INCIDENT` (user complaint & fault symptom)
-- `ACTION TAKEN BY FIELD CREW/SUPPLY MANAGEMENT CENTRE` (actual root cause found on-site and immediate repair/handover action taken)
-
-## Step 2: Drafting & Engineering Logic Rules
-Generate formal, concise, and technically precise responses in **Bahasa Melayu** (retaining standard English power system engineering terms in italics/parentheses) for the two required fields in **Subsection: KVBT Action & Review Form**:
+## Step 2: Engineering Classification & Drafting Rules (Formal Bahasa Melayu)
+Classify the incident strictly from verified `KVBT Summary Form` evidence—never invent feeder IDs, cable sizes, or equipment ratings.
 
 ### Field B.1: Describe the cause of the incident
-1. **State the Symptom & Impact:** Identify the supply disruption (*tiada bekalan*, *bekalan tidak stabil*, or *overvoltage*) and the number of affected users/premises.
-2. **State the Exact Component Failure:** Specify the exact faulty component and location extracted from `ACTION TAKEN BY FIELD CREW` (e.g., *kabel lug neutral patah*, *jumper IPC neutral terbakar/putus*, *soket neutral patah di MFP 400A/800A*, *kegagalan neutral link*, *tap transformer tinggi*, or *talian dihempap dahan pokok*).
-3. **Explain the Electrical Mechanism:**
-   - **For Open Neutral / Thermal Failure (burnt/melted IPC, jumper, neutral link):** Explain that high contact resistance (*rintangan sentuhan yang tinggi*) due to oxidation or overload caused thermal failure, severing neutral continuity (*open neutral*), triggering a *floating neutral* phenomenon and phase voltage imbalance (*ketidakseimbangan voltan fasa / overvoltage*) that damaged user appliances (*kes OVIS*).
-   - **For Open Neutral / Mechanical Failure (broken lug/socket/conductor):** Explain that mechanical fatigue (*kelesuan logam*) or mechanical stress at the termination point severed neutral continuity (*open neutral*), causing *floating neutral* and *overvoltage*.
-   - **For High Transformer Tap:** Explain that an excessively high *off-circuit tap changer* setting elevated secondary LV voltage beyond statutory limits ($230\text{V} +10\% / -6\%$), particularly during off-peak hours.
-   - **For Fallen Tree Branches:** Explain that mechanical impact caused excessive sagging (*melendut teruk*), damaged pole suspension/tension fittings, and compromised statutory road-crossing clearance.
+State: (1) supply symptom & exact affected user count, (2) exact verified component/location (or confirmation of no TNB defect), and (3) DN electrical mechanism:
+- **Open Neutral / Thermal Failure** (burnt/melted IPC, jumper, neutral link): High contact resistance (*rintangan sentuhan yang tinggi*) due to oxidation, loose connection, or overload caused thermal failure, severing neutral continuity (*open neutral*) and triggering *floating neutral* and phase voltage imbalance (*overvoltage*) damaging user appliances (*kes OVIS*).
+- **Open Neutral / Mechanical Failure** (broken cable lug, bimetal socket, conductor): Mechanical fatigue (*kelesuan logam*) or stress at the termination point severed neutral continuity (*open neutral*), triggering *floating neutral* and *overvoltage*.
+- **High Transformer Tap:** Excessively high *off-circuit tap changer* setting raised secondary LV voltage beyond statutory limits `230V (+10% / -6%)` (`216.2V–253.0V`), especially during off-peak hours.
+- **Vegetation / Fallen Branches:** Mechanical impact caused excessive sagging (*melendut teruk*), damaged fittings/service wire, or severed neutral continuity.
+- **Transient Switching / Upstream Tripping (Non-Liable):** Supply interruption resulted from upstream breaker/fuse tripping or switching; site inspection confirmed intact neutral continuity (*tiada kerosakan neutral / tiada open atau floating neutral*), supply restored to normal (*supply in order*), therefore **TNB tidak bertanggungan**.
+- **Non-TNB Internal Premise Fault (Non-Liable):** Measured TNB supply voltage at meter/cut-out is within statutory limits `230V (+10% / -6%)` with intact TNB neutral; defect originates from customer internal wiring/DB (e.g., burnt customer MCB, loose internal neutral bar, internal solar/EV setup), therefore **TNB tidak bertanggungan**.
+- **Sparse / Incomplete Notes (Anti-Hallucination Rule):** Draft conservatively using ONLY verified facts (e.g., installation type, ticket reference, user count, supply restored). Never guess cable sizes or failure modes; append `[PERLU SEMAKAN JURUTERA]` in the handoff/chat summary (not inside portal B.1/B.2 text).
 
-### Field B.2: Steps that have been and will be implemented to prevent the same incident from occurring again
-Structure strictly into two bullet points:
-- **Langkah Telah Diambil:** Summarize the exact immediate action taken on-site from `ACTION TAKEN BY FIELD CREW` (e.g., isolating faulty circuit for safety, installing temporary IPC bypass, replacing broken cable lug/socket/jumper/neutral link, re-adjusting transformer tap setting, clearing fallen branches, restoring supply to *supply in order*, and/or handing over to the repair team for permanent normalization).
-- **Langkah Akan Diambil:** Specify targeted preventive actions matching the fault type:
-  - *Thermal/Connection faults:* Periodic physical inspection and infrared thermography (*thermal scanning*) to detect hotspots, plus strict adherence to crimping and torque tightening specifications (*crimping & tightening specification / shear-head nut tightening*).
-  - *Mechanical/Lug faults:* Periodic physical audit of cable terminations, checking for metal fatigue (*fatigue*), and ensuring proper mechanical cable cleating/support inside feeder pillars.
-  - *High Tap faults:* Mandatory secondary voltage verification (*secondary voltage verification*) after any transformer maintenance/switching and periodic substation load/voltage profile monitoring.
-  - *Vegetation faults:* Scheduled overhead line patrolling and tree trimming (*rentis / vegetation management*) to maintain statutory safety clearance.
+### Field B.2: Preventive & Corrective Steps
+Use strictly two plain-text bullets prefixed with `•`:
+- `• Langkah Telah Diambil:` Summarize exact verified immediate on-site action from `ACTION TAKEN BY FIELD CREW` (isolating circuit, replacing faulty lug/IPC/jumper/neutral link, resetting tap, clearing vegetation, verifying statutory voltage, advising customer to consult a competent electrician (*juruelektrik bertauliah*) for internal faults, restoring *supply in order*).
+- `• Langkah Akan Diambil:` Match preventive measure to root cause:
+  - *Thermal/Connection:* Periodic physical inspection, infrared thermography (*thermal scanning*), and strict *crimping & torque tightening specification*.
+  - *Mechanical/Lug:* Periodic termination audit for metal fatigue (*fatigue*) and proper mechanical cable cleating/support inside feeder pillars.
+  - *High Tap:* Mandatory post-maintenance *secondary voltage verification* and periodic substation load/voltage monitoring.
+  - *Vegetation:* Scheduled overhead line patrolling and tree trimming (*rentis / vegetation management*).
+  - *Non-Liable (Tripping / Internal):* Continued routine network/voltage monitoring by TNB; advise customer on periodic internal DB/wiring maintenance by a *juruelektrik bertauliah*.
 
-## Step 3: Strict Constraints & Formatting
-1. **NO CONTRACTORS:** Under no circumstances mention the words *"kontraktor"*, *"contractor"*, or *"team kontrak"*. Always refer to internal units as *"pasukan operasi di tapak"* or *"pasukan pembaikan"*.
-2. **NO FILLER TEXT:** When populating the text boxes in **KVBT Action & Review Form** (B.1 and B.2), insert ONLY the clean report text without conversational greetings, markdown headers, or meta-comments.
-3. **CONSISTENCY:** Ensure component sizes (e.g., ABC 3x16mm², XLPE 25mm², XLPE 185mm², MFP 400A/800A) and user counts match the exact details in the *KVBT Summary Form*.
+## Step 3: Strict Formatting Invariants & Submission
+1. **NO CONTRACTORS:** Never use `"kontraktor"`, `"contractor"`, or `"team kontrak"`. Refer to internal teams as `"pasukan operasi di tapak"` or `"pasukan pembaikan"`.
+2. **CLEAN PLAIN TEXT ONLY:** No markdown (`*`, `**`, `#`, `>`), no raw LaTeX (`$...$`, `\text{}`), and no conversational filler inside portal fields. Write statutory voltage as `230V (+10% / -6%)`.
+3. **CONSISTENCY:** Match exact cable sizes (e.g. `ABC 3x16mm²`, `XLPE 25mm²`, `XLPE 120mm²`), MFP ratings, and user counts from `KVBT Summary Form`.
+4. **SUBMIT & UNLOCK RECOVERY:** Populate B.1 and B.2, verify **Submit** is enabled, click **Submit**, and poll up to 10 seconds for **Section 4 (`4: Compensation Calculation`)** to unlock.
+   - If Section 4 remains `DISABLE`, do **not** loop or retry blindly. Report the exact upstream blocker (`2: Appointment`, `KVBT Summary Form`, `KVBT Supporting Form`, or `KVBB Form` still `PENDING`/`INCOMPLETE`) and stop cleanly.
 
-## Step 4: KVBT Rumusan Form (Section 4)
-Once `4: Compensation Calculation` unlocks, also open **`KVBT Rumusan Form`** (below `KVBH`) and click **Submit**:
-- **`Based on the Technical Report, the Overvoltage Incident Occurred Due to *`:** Enter a concise, shorter technical root-cause summary matching **Field B.1** (plain text, no markdown, no contractor mentions).
-- **`Main Cause *`, `Reason/Consequence *`, and `Installation Component Category *`:** Select the best-matching technical options from the `KVBT Summary Form` details (when details are incomplete or non-liable tripping/shutdown, use `Lain-lain punca utama`, `Lain-lain sebab/akibat`, and `Lain-lain komponen`).
+## Step 4: Section 3 → Section 4 Handoff & `KVBT Rumusan Form`
+Before proceeding to `ovis-kvbh-compensation`, emit this handoff context:
+- `liability_status`: `LIABLE` | `NON_LIABLE_INTERNAL` | `NON_LIABLE_TRIPPING` | `NEEDS_ENGINEER_REVIEW`
+- `root_cause_class` + `verified_facts` + `missing_fields` (`[PERLU SEMAKAN JURUTERA]` if sparse) + `section4_status` (`UNLOCKED` | `BLOCKED`).
+
+Once Section 4 unlocks, open **`KVBT Rumusan Form`** (below `KVBH`) and click **Submit**:
+- **`Based on the Technical Report, the Overvoltage Incident Occurred Due to *`:** Concise 1–2 sentence plain-text BM root cause matching Field B.1.
+- **Dropdown Mapping (`Main Cause *` | `Reason/Consequence *` | `Installation Component Category *`):**
+  - *Open Neutral (Thermal/Lug/Link):* `Sambungan neutral longgar` | `Beban lampau` or `Lanjut usia` | `Neutral link` / `Cable lug` / `Penyambung - IPC` / `Penyambung - Bi-metal`
+  - *Vegetation:* `Lain-lain punca utama` | `Pokok/dahan` | `Pengalir`
+  - *Non-TNB Internal Fault:* `Lain-lain punca utama` | `Lain-lain sebab/akibat` | `Customer distribution box`
+  - *Tripping / Incomplete Notes:* `Lain-lain punca utama` | `Lain-lain sebab/akibat` | `Lain-lain komponen`
