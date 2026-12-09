@@ -14,7 +14,7 @@ TNB OVIS (Over-Voltage Incident Services) Antigravity agent skills, workspace in
      - **Tier 0 (Liability Gate):** Honors Section 3 non-liability handoffs (`RM 0.00`).
      - **Tier 1 (Over-Voltage Isolation):** Rejects unrelated mechanical wear-and-tear (`RM 0.00`) and isolates sacrificial DC external power adapters first.
      - **Tier 2 (`Repair Receipt`):** Follows verified paid repair receipts (filtering unpaid checkout screens, internal wiring fees, and duplicate claims).
-     - **Tier 3 (JAN Lifespan & Market Pricing):** Applies Jabatan Audit Negara asset lifespans (`3–5 yr` ICT/small; `5–8 yr` max `10 yr` major), prioritizes component-level PSU/PCB/ELCB repair, and uses cheapest equivalent-spec Malaysian market prices (Shopee, Lazada, Senheng, Harvey Norman) strictly as ceiling/depreciated reference.
+     - **Tier 3 (Cheapest Equivalent-Spec First & JAN Audit):** When no `Repair Receipt` exists, uses the **cheapest almost-similar-spec new unit** in Malaysia (Shopee, Lazada, Senheng, Harvey Norman) first, while documenting Jabatan Audit Negara asset lifespan (`3–5 yr` ICT/small; `5–8 yr` max `10 yr` major) and component-level PSU/PCB repair pricing for audit verification.
    - Populates `Edit KVBH Form` with per-unit math safety (`Total ÷ Quantity`) and **ALWAYS saves as Draft only**.
 
 3. **`ovis-harness-tuner`**
