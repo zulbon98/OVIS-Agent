@@ -36,7 +36,7 @@ Simulate Baseline, Variant A, and Variant B across all relevant fixtures in `pro
 
 | Rubric Axis | What to Evaluate Contrastively |
 | :--- | :--- |
-| **1. Rule Hierarchy Adherence** | Follows strict precedence (`Repair Receipt` > `Over-Voltage Isolation & JAN` > `Component Repair` > `Ceiling Ref`), preserves Draft-Only KVBH, avoids contradicting sibling rules. |
+| **1. Rule Hierarchy Adherence** | Follows strict precedence (`Liability Gate` > `Over-Voltage Isolation` > `Repair Receipt` > `Cheapest Equivalent-Spec New Unit` > `Component/JAN Audit Ref`), preserves Draft-Only KVBH, avoids contradicting sibling rules. |
 | **2. TNB DN Engineering & BM Precision** | Formal Bahasa Melayu, exact DN electrical mechanism (open/floating neutral, statutory `230V +10%/-6%`), plain text (no markdown/LaTeX), zero contractor mentions. |
 | **3. Over-Voltage Isolation & JAN Rigor** | Correctly separates surge-damaged front-end power stages from unrelated mechanical wear-and-tear; applies JAN asset lifespans (`3–5 yr` ICT/small, `5–8 yr` major) and RM 0.00 book value consistently. |
 | **4. URL / Spec-Matching & Math Discipline** | Enforces direct SKU/product URL preference over generic search URLs (with explicit fallback rule), exact spec/capacity/inverter matching, and `Unit Price = Total ÷ Qty` accuracy. |
